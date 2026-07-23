@@ -17,8 +17,13 @@ Route::middleware(['auth', 'verified', '2fa'])->group(function () {
     Route::get('/incidencias/{incidencia}/pdf', [ReporteIncidenciaController::class, 'pdf'])->name('incidencias.pdf');
 });
 
-Route::middleware(['auth', 'verified', '2fa', 'role:super-admin'])->group(function () {
+Route::middleware(['auth', 'verified', '2fa', 'role:tecnico|administrador'])->group(function () {
     Route::view('/catalogos', 'catalogos.index')->name('catalogos.index');
-    Route::view('/usuarios', 'usuarios.index')->name('usuarios.index');
     Route::get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
+    Route::get('/reportes/carnets', [ReporteController::class, 'carnets'])->name('reportes.carnets');
+    Route::get('/reportes/carnets/exportar', [ReporteController::class, 'carnetsExportar'])->name('reportes.carnets.exportar');
+});
+
+Route::middleware(['auth', 'verified', '2fa', 'role:tecnico'])->group(function () {
+    Route::view('/usuarios', 'usuarios.index')->name('usuarios.index');
 });

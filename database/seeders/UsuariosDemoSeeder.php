@@ -10,15 +10,25 @@ class UsuariosDemoSeeder extends Seeder
 {
     public function run(): void
     {
-        $superAdmin = User::firstOrCreate(
+        $tecnico = User::firstOrCreate(
             ['email' => 'admin@mercapanama.test'],
             [
-                'name' => 'Súper Administrador',
+                'name' => 'Técnico',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
         );
-        $superAdmin->syncRoles(['super-admin']);
+        $tecnico->syncRoles(['tecnico']);
+
+        $administrador = User::firstOrCreate(
+            ['email' => 'administrador@mercapanama.test'],
+            [
+                'name' => 'Administrador',
+                'password' => Hash::make('password'),
+                'email_verified_at' => now(),
+            ]
+        );
+        $administrador->syncRoles(['administrador']);
 
         $inspector = User::firstOrCreate(
             ['email' => 'inspector@mercapanama.test'],

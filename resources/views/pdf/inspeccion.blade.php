@@ -68,31 +68,22 @@
         @endforeach
     @endif
 
-    @if ($inspeccion->tipo === \App\Models\Inspeccion::TIPO_CUARTO_FRIO)
-        <div class="section-title">Inspección de cuarto frío</div>
-        <table class="datos-table">
-            <tr>
-                <td><strong>Temperatura</strong></td><td>{{ $inspeccion->cf_temperatura }}°C</td>
-                <td><strong>Pallets de plástico</strong></td><td>{{ $inspeccion->cf_pallets_plastico ? 'Sí' : 'No' }}</td>
-                <td><strong>Aceptable</strong></td><td>{{ $inspeccion->cf_aceptable ? 'Aceptable' : 'No aceptable' }}</td>
-            </tr>
-        </table>
-    @endif
-
-    @if (!is_null($inspeccion->organoleptico_olor_conforme))
+    @if ($inspeccion->organolepticos->isNotEmpty())
         <div class="section-title">Propiedades organolépticas</div>
-        <p><strong>Producto:</strong> {{ $inspeccion->organoleptico_producto ?: '—' }}</p>
         <table class="checklist-table">
             <thead>
-                <tr><th>Olor</th><th>Textura</th><th>Color</th><th>Otros — productos sin conformidad</th></tr>
+                <tr><th>Producto</th><th>Olor</th><th>Textura</th><th>Color</th><th>Otros — productos sin conformidad</th></tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>{{ $inspeccion->organoleptico_olor_conforme ? 'Conforme' : 'No conforme' }}</td>
-                    <td>{{ $inspeccion->organoleptico_textura_conforme ? 'Conforme' : 'No conforme' }}</td>
-                    <td>{{ $inspeccion->organoleptico_color_conforme ? 'Conforme' : 'No conforme' }}</td>
-                    <td>{{ $inspeccion->organoleptico_no_conformidad ?: '—' }}</td>
-                </tr>
+                @foreach ($inspeccion->organolepticos as $organoleptico)
+                    <tr>
+                        <td>{{ $organoleptico->producto ?: '—' }}</td>
+                        <td>{{ $organoleptico->olor_conforme ? 'Conforme' : 'No conforme' }}</td>
+                        <td>{{ $organoleptico->textura_conforme ? 'Conforme' : 'No conforme' }}</td>
+                        <td>{{ $organoleptico->color_conforme ? 'Conforme' : 'No conforme' }}</td>
+                        <td>{{ $organoleptico->no_conformidad ?: '—' }}</td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     @endif

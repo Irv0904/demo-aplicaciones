@@ -48,13 +48,13 @@
             </div>
         @endif
 
-        @if (!is_null($inspeccion->organoleptico_olor_conforme))
+        @if ($inspeccion->organolepticos->isNotEmpty())
             <div class="bg-white shadow rounded-lg p-6 overflow-x-auto">
                 <h3 class="font-semibold text-gray-700 mb-2">Propiedades organolépticas</h3>
-                <p class="text-sm text-gray-500 mb-2">Producto: <span class="font-medium text-gray-700">{{ $inspeccion->organoleptico_producto ?: '—' }}</span></p>
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="text-left text-gray-500 border-b">
+                            <th class="pb-2 pr-4">Producto</th>
                             <th class="pb-2">Olor</th>
                             <th class="pb-2">Textura</th>
                             <th class="pb-2">Color</th>
@@ -62,12 +62,15 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="py-2">{{ $inspeccion->organoleptico_olor_conforme ? 'Conforme' : 'No conforme' }}</td>
-                            <td class="py-2">{{ $inspeccion->organoleptico_textura_conforme ? 'Conforme' : 'No conforme' }}</td>
-                            <td class="py-2">{{ $inspeccion->organoleptico_color_conforme ? 'Conforme' : 'No conforme' }}</td>
-                            <td class="py-2">{{ $inspeccion->organoleptico_no_conformidad ?: '—' }}</td>
-                        </tr>
+                        @foreach ($inspeccion->organolepticos as $organoleptico)
+                            <tr class="border-b last:border-0">
+                                <td class="py-2 pr-4">{{ $organoleptico->producto ?: '—' }}</td>
+                                <td class="py-2">{{ $organoleptico->olor_conforme ? 'Conforme' : 'No conforme' }}</td>
+                                <td class="py-2">{{ $organoleptico->textura_conforme ? 'Conforme' : 'No conforme' }}</td>
+                                <td class="py-2">{{ $organoleptico->color_conforme ? 'Conforme' : 'No conforme' }}</td>
+                                <td class="py-2">{{ $organoleptico->no_conformidad ?: '—' }}</td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>

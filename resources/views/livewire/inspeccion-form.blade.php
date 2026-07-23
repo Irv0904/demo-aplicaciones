@@ -36,6 +36,21 @@
                                 <input type="text" wire:model="tolda" class="mt-1 block w-full rounded-md border-gray-300" required>
                                 @error('tolda') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
                             </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Arrendatario</label>
+                                <input type="text" wire:model="arrendatario" class="mt-1 block w-full rounded-md border-gray-300" required>
+                                @error('arrendatario') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Administrador</label>
+                                <input type="text" wire:model="administrador" class="mt-1 block w-full rounded-md border-gray-300" required>
+                                @error('administrador') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Celular / correo</label>
+                                <input type="text" wire:model="celular_correo" class="mt-1 block w-full rounded-md border-gray-300" required>
+                                @error('celular_correo') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
+                            </div>
                         @else
                             <div>
                                 <label class="block text-sm font-medium text-gray-700">Zona</label>
@@ -123,42 +138,12 @@
                     </div>
                 @endforeach
 
-                @if ($tipo === \App\Models\Inspeccion::TIPO_CUARTO_FRIO)
-                    <div>
-                        <h3 class="font-semibold text-gray-700 mb-2">Inspección de cuarto frío</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Temperatura (°C)</label>
-                                <input type="number" step="0.1" wire:model="cf_temperatura" class="mt-1 block w-full rounded-md border-gray-300" required>
-                                @error('cf_temperatura') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Pallets de plástico</label>
-                                <select wire:model="cf_pallets_plastico" class="mt-1 block w-full rounded-md border-gray-300" required>
-                                    <option value="">--</option>
-                                    <option value="1">Sí</option>
-                                    <option value="0">No</option>
-                                </select>
-                                @error('cf_pallets_plastico') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Aceptable</label>
-                                <select wire:model="cf_aceptable" class="mt-1 block w-full rounded-md border-gray-300" required>
-                                    <option value="">--</option>
-                                    <option value="1">Aceptable</option>
-                                    <option value="0">No aceptable</option>
-                                </select>
-                                @error('cf_aceptable') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-                    </div>
-                @endif
-
                 @if (in_array($tipo, [\App\Models\Inspeccion::TIPO_MODULO, \App\Models\Inspeccion::TIPO_CUARTO_FRIO, \App\Models\Inspeccion::TIPO_AREAS_ABIERTAS]))
                     <div>
                         <h3 class="font-semibold text-gray-700 mb-2">Propiedades organolépticas</h3>
 
-                        <table class="w-full text-sm border-collapse">
+                        <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse min-w-[640px]">
                             <thead>
                                 <tr class="text-left text-gray-500 border-b">
                                     <th class="pb-2 pr-4">Producto</th>
@@ -169,83 +154,92 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="pr-4 py-2 align-top">
-                                        <select wire:model="organoleptico_producto" class="w-full rounded-md border-gray-300 text-sm">
-                                            <option value="">-- Seleccionar --</option>
-                                            @foreach (\App\Models\Inspeccion::PRODUCTOS_ORGANOLEPTICOS as $producto)
-                                                <option value="{{ $producto }}">{{ $producto }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('organoleptico_producto') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
-                                    </td>
-                                    <td class="pr-4 py-2 align-top">
-                                        <select wire:model="organoleptico_olor_conforme" class="w-full rounded-md border-gray-300 text-sm">
-                                            <option value="">--</option>
-                                            <option value="1">Conforme</option>
-                                            <option value="0">No conforme</option>
-                                        </select>
-                                        @error('organoleptico_olor_conforme') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
-                                    </td>
-                                    <td class="pr-4 py-2 align-top">
-                                        <select wire:model="organoleptico_textura_conforme" class="w-full rounded-md border-gray-300 text-sm">
-                                            <option value="">--</option>
-                                            <option value="1">Conforme</option>
-                                            <option value="0">No conforme</option>
-                                        </select>
-                                        @error('organoleptico_textura_conforme') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
-                                    </td>
-                                    <td class="pr-4 py-2 align-top">
-                                        <select wire:model="organoleptico_color_conforme" class="w-full rounded-md border-gray-300 text-sm">
-                                            <option value="">--</option>
-                                            <option value="1">Conforme</option>
-                                            <option value="0">No conforme</option>
-                                        </select>
-                                        @error('organoleptico_color_conforme') <span class="text-red-600 text-xs">{{ $message }}</span> @enderror
-                                    </td>
-                                    <td class="py-2 align-top">
-                                        <input type="text" wire:model="organoleptico_no_conformidad"
-                                               placeholder="Describir si aplica"
-                                               class="w-full rounded-md border-gray-300 text-sm">
-                                    </td>
-                                </tr>
+                                @foreach ($organolepticos as $i => $organoleptico)
+                                    <tr>
+                                        <td class="pr-4 py-2 align-top">
+                                            <select wire:model="organolepticos.{{ $i }}.producto" class="w-full rounded-md border-gray-300 text-sm">
+                                                <option value="">-- Seleccionar --</option>
+                                                @foreach (\App\Models\Inspeccion::PRODUCTOS_ORGANOLEPTICOS as $producto)
+                                                    <option value="{{ $producto }}">{{ $producto }}</option>
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                        <td class="pr-4 py-2 align-top">
+                                            <select wire:model="organolepticos.{{ $i }}.olor_conforme" class="w-full rounded-md border-gray-300 text-sm">
+                                                <option value="">--</option>
+                                                <option value="1">Conforme</option>
+                                                <option value="0">No conforme</option>
+                                            </select>
+                                        </td>
+                                        <td class="pr-4 py-2 align-top">
+                                            <select wire:model="organolepticos.{{ $i }}.textura_conforme" class="w-full rounded-md border-gray-300 text-sm">
+                                                <option value="">--</option>
+                                                <option value="1">Conforme</option>
+                                                <option value="0">No conforme</option>
+                                            </select>
+                                        </td>
+                                        <td class="pr-4 py-2 align-top">
+                                            <select wire:model="organolepticos.{{ $i }}.color_conforme" class="w-full rounded-md border-gray-300 text-sm">
+                                                <option value="">--</option>
+                                                <option value="1">Conforme</option>
+                                                <option value="0">No conforme</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-2 align-top">
+                                            <div class="flex gap-1">
+                                                <input type="text" wire:model="organolepticos.{{ $i }}.no_conformidad"
+                                                       placeholder="Describir si aplica"
+                                                       class="w-full rounded-md border-gray-300 text-sm">
+                                                <button type="button" wire:click="removeOrganoleptico({{ $i }})" class="text-red-500 text-sm">✕</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
                             </tbody>
                         </table>
+                        </div>
+                        <button type="button" wire:click="addOrganoleptico" class="mt-2 text-sm text-indigo-600 underline">
+                            + Agregar producto
+                        </button>
                     </div>
                 @endif
 
                 @if (in_array($tipo, [\App\Models\Inspeccion::TIPO_MODULO, \App\Models\Inspeccion::TIPO_CUARTO_FRIO]))
                     <div>
                         <h3 class="font-semibold text-gray-700 mb-2">Productos importados</h3>
-                        <div class="space-y-2">
+                        <div class="space-y-4">
                             @foreach ($productosImportados as $i => $producto)
-                                <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 items-end border-b pb-2">
-                                    <div>
-                                        <label class="block text-xs text-gray-500">Ítem</label>
-                                        <input type="text" wire:model="productosImportados.{{ $i }}.item" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
+                                <div class="rounded-lg border border-gray-200 p-4">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Producto {{ $i + 1 }}</span>
+                                        <button type="button" wire:click="removeProductoImportado({{ $i }})" class="text-red-500 text-xs hover:text-red-700">✕ Quitar</button>
                                     </div>
-                                    <div>
-                                        <label class="block text-xs text-gray-500">Empresa</label>
-                                        <input type="text" wire:model="productosImportados.{{ $i }}.empresa" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs text-gray-500">País de procedencia</label>
-                                        <input type="text" wire:model="productosImportados.{{ $i }}.pais_procedencia" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs text-gray-500">F. cosecha</label>
-                                        <input type="date" wire:model="productosImportados.{{ $i }}.fecha_cosecha" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs text-gray-500">F. empaque</label>
-                                        <input type="date" wire:model="productosImportados.{{ $i }}.fecha_empaque" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
-                                    </div>
-                                    <div class="flex gap-1">
-                                        <div class="flex-1">
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs text-gray-500">Ítem</label>
+                                            <input type="text" wire:model="productosImportados.{{ $i }}.item" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-500">Empresa</label>
+                                            <input type="text" wire:model="productosImportados.{{ $i }}.empresa" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-500">País de procedencia</label>
+                                            <input type="text" wire:model="productosImportados.{{ $i }}.pais_procedencia" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-500">F. cosecha</label>
+                                            <input type="date" wire:model="productosImportados.{{ $i }}.fecha_cosecha" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-500">F. empaque</label>
+                                            <input type="date" wire:model="productosImportados.{{ $i }}.fecha_empaque" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
+                                        </div>
+                                        <div>
                                             <label class="block text-xs text-gray-500">F. vencimiento</label>
                                             <input type="date" wire:model="productosImportados.{{ $i }}.fecha_vencimiento" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
                                         </div>
-                                        <button type="button" wire:click="removeProductoImportado({{ $i }})" class="text-red-500 text-sm">✕</button>
                                     </div>
                                 </div>
                             @endforeach

@@ -35,23 +35,14 @@ class InspeccionForm extends Component
     // Checklist: [checklist_item_id => ['conforme' => bool]]
     public array $checklist = [];
 
-    // Propiedades organolépticas
-    public string $organoleptico_producto = '';
-    public ?bool $organoleptico_olor_conforme = null;
-    public ?bool $organoleptico_textura_conforme = null;
-    public ?bool $organoleptico_color_conforme = null;
-    public string $organoleptico_no_conformidad = '';
+    // Propiedades organolépticas (repetible)
+    public array $organolepticos = [];
 
     // Productos importados (repetible)
     public array $productosImportados = [];
 
     // Empleados (solo restaurante)
     public array $empleados = [];
-
-    // Exclusivo cuarto frío
-    public ?float $cf_temperatura = null;
-    public ?bool $cf_pallets_plastico = null;
-    public ?bool $cf_aceptable = null;
 
     public string $observaciones = '';
 
@@ -79,8 +70,23 @@ class InspeccionForm extends Component
             ['item' => '', 'empresa' => '', 'pais_procedencia' => '', 'fecha_cosecha' => '', 'fecha_empaque' => '', 'fecha_vencimiento' => ''],
         ];
 
+        if ($this->tieneOrganoleptico()) {
+            $this->organolepticos = [$this->organolepticoVacio()];
+        }
+
         $this->empleados = [
             $this->empleadoVacio(),
+        ];
+    }
+
+    protected function organolepticoVacio(): array
+    {
+        return [
+            'producto' => '',
+            'olor_conforme' => null,
+            'textura_conforme' => null,
+            'color_conforme' => null,
+            'no_conformidad' => '',
         ];
     }
 
@@ -163,6 +169,17 @@ class InspeccionForm extends Component
         $this->productosImportados = array_values($this->productosImportados);
     }
 
+    public function addOrganoleptico(): void
+    {
+        $this->organolepticos[] = $this->organolepticoVacio();
+    }
+
+    public function removeOrganoleptico(int $index): void
+    {
+        unset($this->organolepticos[$index]);
+        $this->organolepticos = array_values($this->organolepticos);
+    }
+
     public function addEmpleado(): void
     {
         $this->empleados[] = $this->empleadoVacio();
@@ -203,6 +220,9 @@ class InspeccionForm extends Component
         if ($esAreasAbiertas) {
             $reglas['zona_texto'] = ['required', 'string', 'max:255'];
             $reglas['tolda'] = ['required', 'string', 'max:255'];
+            $reglas['arrendatario'] = ['required', 'string', 'max:255'];
+            $reglas['administrador'] = ['required', 'string', 'max:255'];
+            $reglas['celular_correo'] = ['required', 'string', 'max:255'];
         } else {
             $reglas['zona_id'] = ['required', 'exists:zonas,id'];
             $reglas['modulo_id'] = ['required', 'exists:modulos,id'];
@@ -214,12 +234,6 @@ class InspeccionForm extends Component
 
         if ($this->tipo === Inspeccion::TIPO_RESTAURANTE) {
             $reglas['nombre_restaurante'] = ['required', 'string', 'max:255'];
-        }
-
-        if ($this->tipo === Inspeccion::TIPO_CUARTO_FRIO) {
-            $reglas['cf_temperatura'] = ['required', 'numeric'];
-            $reglas['cf_pallets_plastico'] = ['required', 'boolean'];
-            $reglas['cf_aceptable'] = ['required', 'boolean'];
         }
 
         return $reglas;
@@ -282,14 +296,6 @@ class InspeccionForm extends Component
                 'actividad_local' => $this->actividad_local,
                 'nombre_restaurante' => $this->nombre_restaurante ?: null,
                 'tolda' => $this->tolda ?: null,
-                'organoleptico_producto' => $this->tieneOrganoleptico() ? ($this->organoleptico_producto ?: null) : null,
-                'organoleptico_olor_conforme' => $this->tieneOrganoleptico() ? $this->organoleptico_olor_conforme : null,
-                'organoleptico_textura_conforme' => $this->tieneOrganoleptico() ? $this->organoleptico_textura_conforme : null,
-                'organoleptico_color_conforme' => $this->tieneOrganoleptico() ? $this->organoleptico_color_conforme : null,
-                'organoleptico_no_conformidad' => $this->tieneOrganoleptico() ? ($this->organoleptico_no_conformidad ?: null) : null,
-                'cf_temperatura' => $this->cf_temperatura,
-                'cf_pallets_plastico' => $this->cf_pallets_plastico,
-                'cf_aceptable' => $this->cf_aceptable,
                 'observaciones' => $this->observaciones ?: null,
                 'firma_arrendatario_nombre' => $this->firma_arrendatario_nombre,
                 'firma_arrendatario_cedula' => $this->firma_arrendatario_cedula ?: null,
@@ -316,6 +322,16 @@ class InspeccionForm extends Component
                 }
 
                 $inspeccion->productosImportados()->create($producto);
+            }
+
+            if ($this->tieneOrganoleptico()) {
+                foreach ($this->organolepticos as $organoleptico) {
+                    if (blank($organoleptico['producto'])) {
+                        continue;
+                    }
+
+                    $inspeccion->organolepticos()->create($organoleptico);
+                }
             }
 
             foreach ($this->empleados as $empleado) {

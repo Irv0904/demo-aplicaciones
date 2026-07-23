@@ -13,7 +13,7 @@ class ReporteIncidenciaController extends Controller
     {
         $query = ReporteIncidencia::with('creador');
 
-        if (! Auth::user()->hasRole('super-admin')) {
+        if (! Auth::user()->hasAnyRole(['tecnico', 'administrador'])) {
             $query->where('user_id', Auth::id());
         }
 
@@ -29,7 +29,7 @@ class ReporteIncidenciaController extends Controller
 
     public function show(ReporteIncidencia $incidencia): View
     {
-        if (! Auth::user()->hasRole('super-admin') && $incidencia->user_id !== Auth::id()) {
+        if (! Auth::user()->hasAnyRole(['tecnico', 'administrador']) && $incidencia->user_id !== Auth::id()) {
             abort(403);
         }
 
@@ -40,7 +40,7 @@ class ReporteIncidenciaController extends Controller
 
     public function pdf(ReporteIncidencia $incidencia)
     {
-        if (! Auth::user()->hasRole('super-admin') && $incidencia->user_id !== Auth::id()) {
+        if (! Auth::user()->hasAnyRole(['tecnico', 'administrador']) && $incidencia->user_id !== Auth::id()) {
             abort(403);
         }
 

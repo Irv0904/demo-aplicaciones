@@ -6,32 +6,15 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                        <x-application-logo class="block h-6 w-auto" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                        {{ __('Inicio') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('inspecciones.index')" :active="request()->routeIs('inspecciones.*')">
-                        {{ __('Inspecciones') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('incidencias.index')" :active="request()->routeIs('incidencias.*')">
-                        {{ __('Incidencias') }}
-                    </x-nav-link>
-                    @role('super-admin')
-                        <x-nav-link :href="route('reportes.index')" :active="request()->routeIs('reportes.*')">
-                            {{ __('Reportes') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('catalogos.index')" :active="request()->routeIs('catalogos.*')">
-                            {{ __('Catálogos') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
-                            {{ __('Usuarios') }}
-                        </x-nav-link>
-                    @endrole
                 </div>
             </div>
 
@@ -85,25 +68,8 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
+                {{ __('Inicio') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('inspecciones.index')" :active="request()->routeIs('inspecciones.*')">
-                {{ __('Inspecciones') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('incidencias.index')" :active="request()->routeIs('incidencias.*')">
-                {{ __('Incidencias') }}
-            </x-responsive-nav-link>
-            @role('super-admin')
-                <x-responsive-nav-link :href="route('reportes.index')" :active="request()->routeIs('reportes.*')">
-                    {{ __('Reportes') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('catalogos.index')" :active="request()->routeIs('catalogos.*')">
-                    {{ __('Catálogos') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('usuarios.index')" :active="request()->routeIs('usuarios.*')">
-                    {{ __('Usuarios') }}
-                </x-responsive-nav-link>
-            @endrole
         </div>
 
         <!-- Responsive Settings Options -->

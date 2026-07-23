@@ -25,7 +25,8 @@
                 <label class="block text-xs text-gray-500">Rol</label>
                 <select wire:model="rol" class="mt-1 block w-full rounded-md border-gray-300 text-sm">
                     <option value="inspector">Supervisor / Inspector de Calidad</option>
-                    <option value="super-admin">Súper Administrador</option>
+                    <option value="administrador">Administrador</option>
+                    <option value="tecnico">Técnico</option>
                 </select>
             </div>
             <button class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm">Crear usuario</button>

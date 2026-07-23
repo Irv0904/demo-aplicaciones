@@ -15,15 +15,19 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+        <div class="min-h-screen flex flex-col lg:flex-row">
+            <div class="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 py-12">
+                <div class="w-full max-w-sm">
+                    {{ $slot }}
+                </div>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+            <div class="hidden lg:block lg:w-1/2 relative">
+                <img src="{{ asset('images/auth/fondo.jpg') }}" alt="" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/60"></div>
+                <div class="absolute inset-0 flex items-center justify-center p-12">
+                    <img src="{{ asset('images/auth/sello.png') }}" alt="Mercados Nacionales de la Cadena de Frío, S.A." class="w-[26rem] h-[26rem] drop-shadow-2xl">
+                </div>
             </div>
         </div>
     </body>

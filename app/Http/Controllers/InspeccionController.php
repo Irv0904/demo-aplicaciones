@@ -15,7 +15,7 @@ class InspeccionController extends Controller
     {
         $query = Inspeccion::with(['zona', 'modulo', 'inspector']);
 
-        if (! Auth::user()->hasRole('super-admin')) {
+        if (! Auth::user()->hasAnyRole(['tecnico', 'administrador'])) {
             $query->where('user_id', Auth::id());
         }
 
@@ -58,7 +58,7 @@ class InspeccionController extends Controller
 
     public function show(Inspeccion $inspeccion): View
     {
-        if (! Auth::user()->hasRole('super-admin') && $inspeccion->user_id !== Auth::id()) {
+        if (! Auth::user()->hasAnyRole(['tecnico', 'administrador']) && $inspeccion->user_id !== Auth::id()) {
             abort(403);
         }
 
@@ -69,7 +69,7 @@ class InspeccionController extends Controller
 
     public function pdf(Inspeccion $inspeccion)
     {
-        if (! Auth::user()->hasRole('super-admin') && $inspeccion->user_id !== Auth::id()) {
+        if (! Auth::user()->hasAnyRole(['tecnico', 'administrador']) && $inspeccion->user_id !== Auth::id()) {
             abort(403);
         }
 

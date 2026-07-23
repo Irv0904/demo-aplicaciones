@@ -52,10 +52,6 @@ class Inspeccion extends Model
         'tipo', 'tipo_visita', 'user_id', 'zona_id', 'zona_texto', 'modulo_id',
         'fecha', 'arrendatario', 'administrador', 'celular_correo', 'actividad_local',
         'nombre_restaurante', 'tolda',
-        'organoleptico_producto',
-        'organoleptico_olor_conforme', 'organoleptico_textura_conforme', 'organoleptico_color_conforme',
-        'organoleptico_no_conformidad',
-        'cf_temperatura', 'cf_pallets_plastico', 'cf_aceptable',
         'observaciones',
         'firma_arrendatario_nombre', 'firma_arrendatario_cedula', 'firma_arrendatario_base64',
         'firma_representante_nombre', 'firma_representante_base64',
@@ -65,11 +61,6 @@ class Inspeccion extends Model
     protected $casts = [
         'fecha' => 'date',
         'enviado_at' => 'datetime',
-        'organoleptico_olor_conforme' => 'boolean',
-        'organoleptico_textura_conforme' => 'boolean',
-        'organoleptico_color_conforme' => 'boolean',
-        'cf_pallets_plastico' => 'boolean',
-        'cf_aceptable' => 'boolean',
     ];
 
     public function inspector(): BelongsTo
@@ -95,6 +86,11 @@ class Inspeccion extends Model
     public function productosImportados(): HasMany
     {
         return $this->hasMany(InspeccionProductoImportado::class);
+    }
+
+    public function organolepticos(): HasMany
+    {
+        return $this->hasMany(InspeccionOrganoleptico::class);
     }
 
     public function empleados(): HasMany

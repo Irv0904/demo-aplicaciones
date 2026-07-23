@@ -25,7 +25,7 @@ class CatalogoZonas extends Component
 
     public function mount(): void
     {
-        abort_unless(auth()->user()->hasRole('super-admin'), 403);
+        abort_unless(auth()->user()->hasAnyRole(['tecnico', 'administrador']), 403);
     }
 
     public function agregarZona(): void

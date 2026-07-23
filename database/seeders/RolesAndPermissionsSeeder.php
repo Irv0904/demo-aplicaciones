@@ -23,8 +23,17 @@ class RolesAndPermissionsSeeder extends Seeder
             Permission::firstOrCreate(['name' => $permiso, 'guard_name' => 'web']);
         }
 
-        $superAdmin = Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
-        $superAdmin->syncPermissions($permisos);
+        $tecnico = Role::firstOrCreate(['name' => 'tecnico', 'guard_name' => 'web']);
+        $tecnico->syncPermissions($permisos);
+
+        $administrador = Role::firstOrCreate(['name' => 'administrador', 'guard_name' => 'web']);
+        $administrador->syncPermissions([
+            'gestionar-catalogos',
+            'ver-listado-completo',
+            'crear-inspeccion',
+            'crear-incidencia',
+            'exportar-pdf',
+        ]);
 
         $inspector = Role::firstOrCreate(['name' => 'inspector', 'guard_name' => 'web']);
         $inspector->syncPermissions([

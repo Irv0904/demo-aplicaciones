@@ -20,7 +20,7 @@ class GestionUsuarios extends Component
 
     public function mount(): void
     {
-        abort_unless(auth()->user()->hasRole('super-admin'), 403);
+        abort_unless(auth()->user()->hasRole('tecnico'), 403);
     }
 
     public function crearUsuario(): void
@@ -28,7 +28,7 @@ class GestionUsuarios extends Component
         $this->validate([
             'nombre' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users,email'],
-            'rol' => ['required', Rule::in(['super-admin', 'inspector'])],
+            'rol' => ['required', Rule::in(['tecnico', 'administrador', 'inspector'])],
         ]);
 
         $password = Str::password(12);
