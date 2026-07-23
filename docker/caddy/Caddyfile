@@ -1,0 +1,4 @@
+demo-aplicaciones.test {
+    tls internal
+    reverse_proxy laravel.test:80
+}
